@@ -41,7 +41,7 @@
 # ---------------------------------------------------------------------------
 # Stage 1 — Builder: compile TypeScript to JavaScript
 # ---------------------------------------------------------------------------
-FROM node:20-slim AS builder
+FROM node:24-trixie-slim AS builder
 
 WORKDIR /monorepo
 
@@ -78,10 +78,10 @@ RUN rm -rf node_modules/@a2a-wrapper/core && \
 # ---------------------------------------------------------------------------
 # Stage 2 — Runtime: minimal production image
 # ---------------------------------------------------------------------------
-FROM node:20-slim
+FROM node:24-trixie-slim
 
 # The bundled Claude Agent SDK runtime needs system CA certificates to establish TLS
-# connections to the Anthropic API. node:20-slim omits the ca-certificates
+# connections to the Anthropic API. node:24-trixie-slim omits the ca-certificates
 # package by default.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
